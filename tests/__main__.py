@@ -9,8 +9,6 @@ import logging
 
 from . import test_dir
 
-log = logging.getLogger(__name__)
-
 
 def test_suite(names=None, include=(), exclude=()):
     from . import __name__ as pkg_name

@@ -3,11 +3,11 @@
 
 [build-system]
 build-backend = "setuptools.build_meta"
-requires = [ "setuptools>=81.0.0", "packaging>=26.3.0" ]
+requires = [ "setuptools>=81.0.0", "packaging>=26.4.0" ]
 
 [project]
 name = "let3"
-version = "2.5.1"
+version = "2.5.2"
 description = "Assign variables wherever, whenever you want."
 keywords = [ "let", "let3", "assign", "assignment", "var", "variable",
              "conditional", "if", "while"]
@@ -40,6 +40,7 @@ classifiers = [
   "Programming Language :: Python :: 3.13",
   "Programming Language :: Python :: 3.14",
   "Programming Language :: Python :: 3.15",
+  "Programming Language :: Python :: 3.16",
   "Programming Language :: Python :: Implementation :: CPython",
   "Programming Language :: Python :: Implementation :: PyPy",
   "Programming Language :: Python :: Implementation :: GraalPy",
@@ -59,7 +60,7 @@ dependencies = [
 
 [dependency-groups]
 base = [
-  "pip>=26.2.1; platform_python_implementation!='GraalVM'",
+  "pip>=26.3.0; platform_python_implementation!='GraalVM'",
   "pip>=26.1.2; platform_python_implementation=='GraalVM' and python_version~='3.13.0'",
   "pip>=24.3.1; platform_python_implementation=='GraalVM' and python_version~='3.12.0'",
   "setuptools>=81.0.0",
@@ -71,9 +72,9 @@ test = [
 ]
 coverage = [
   { include-group = "test" },
-  "coverage>=7.16.2",
+  "coverage>=7.17.5",
   "covdefaults>=2.3.0",
-  "diff-cover>=10.6.0",
+  "diff-cover>=11.0.5",
 ]
 docs = [
   { include-group = "base" },
@@ -99,21 +100,21 @@ build = [
 publish = [
   "twine>=7.0.0",
 ]
-typing = [
-  { include-group = "base" },
-  "mypy>=2.4.0",
-  "mypy-extensions>=1.1.0",
-  "types-setuptools>=81.0.0.20260209",
-]
 lint = [
   { include-group = "test" },
-  "flake8>=7.4.1",
+  "flake8>=7.5.0",
   "flake8-in-file-ignores>=0.3.0",
   "flake8-pyproject>=1.2.4",
   "flake8-docstrings>=1.7.0",
   "pep8-naming>=0.15.1",
-  "flake8-builtins>=3.1.0",
-  "flake8-deprecated>=2.3.0",
+  "flake8-builtins>=3.2.0",
+  "flake8-deprecated>=2.4.0",
+]
+typing = [
+  { include-group = "base" },
+  "mypy>=2.4.1",
+  "mypy-extensions>=1.2.0",
+  "types-setuptools>=81.0.0.20260209",
 ]
 
 [tool.setuptools]
@@ -125,7 +126,7 @@ packages.find.namespaces = false
 packages.find.where = [ "src" ]
 package-dir."" = "src"
 # package-dir."let.tests" = "tests"
-package-data.let = [
+package-data."let" = [
 ]
 exclude-package-data."*" = [
   "*.c",   "*.h",
@@ -133,7 +134,7 @@ exclude-package-data."*" = [
   "*.cxx", "*.hxx",
   "*.pyx", "*.pxd",
 ]
-exclude-package-data.let = [
+exclude-package-data."let" = [
 ]
 
 [tool.coverage]

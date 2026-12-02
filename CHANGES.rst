@@ -1,6 +1,11 @@
 Changelog
 =========
 
+2.5.2 (2026-12-01)
+------------------
+- Added support for Python 3.16
+- Setup updates, fixes and improvements.
+
 2.5.1 (2026-10-15)
 ------------------
 - Added support for GraalPy 3.13
